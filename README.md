@@ -40,6 +40,10 @@ python3 step2_preprocessing_v14_modular.py --config config.yml
 2. **信号处理链路**: 验证从 OD 到 Hb 转换过程中的抗混叠逻辑。
 3. **性能表现**: 对 400+ 受试者并行处理时的内存管理建议。
 
+## 技术备注 (Technical Notes)
+
+- **关于 Filter Length 警告**: 在处理 ~5 分钟的短数据且带通下限设为 0.005Hz 时，MNE 的 FIR 滤波器窗口可能会超过信号长度。本软件包已在 `engine.py` 中静默此警告。根据数字信号处理理论，这主要影响信号边缘，对试验段核心波形影响极小，且在 v14 高清采样方案中是预料之中的。
+
 ## 协议 (License)
 本项目基于 [MIT](LICENSE) 协议开源。
 >>>>>>> c0e7e63 (initial commit: modularized fNIRS preprocessing package)

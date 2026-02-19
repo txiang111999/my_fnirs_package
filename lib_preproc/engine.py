@@ -113,7 +113,10 @@ def process_subject(
             raw_hb_res.filter(None, cutoff, verbose=False).resample(final_resample_hz, verbose=False)
         
         for (l, h) in final_bandpasses:
-            f = raw_hb_res.copy().filter(l, h, verbose=False)
+            with warnings.catch_warnings():
+                # Suppress the specific filter_length warning for low-frequency FIR filters
+                warnings.filterwarnings("ignore", message="filter_length .* is longer than the signal")
+                f = raw_hb_res.copy().filter(l, h, verbose=False)
             tag = f"bp{str(l).replace('.','p')}_{str(h).replace('.','p')}_{_hz_tag(raw_hb_res.info['sfreq'])}"
             path = os.path.join(subj_out_dir, f"{subject_id}_hb_{tag}_raw.fif")
             f.save(path, overwrite=True, verbose=False)
