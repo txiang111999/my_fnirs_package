@@ -1,0 +1,37 @@
+# fNIRS Preprocessing Configuration Template
+# Please update the paths below to match your local environment.
+
+# --- Path Settings ---
+data_dir: "path/to/your/snirf/files"
+output_dir: "path/to/your/output/folder"
+roi_map_path: "path/to/your/channel_source_detector_region.csv"
+
+# --- Processing Parameters ---
+intensity_resample_hz: 0.0          # 0.0 means no resampling for raw intensity
+final_resample_hz: 100.0            # Target sampling rate (e.g., 100.0 for high-res)
+anti_alias_cutoff_hz: 0.1           # Anti-aliasing cutoff frequency (Hz)
+
+# Bandpass filtering settings [[low, high]]
+bandpasses:
+  - [0.005, 0.1]
+
+# --- QC Thresholds ---
+qc:
+  hr_min: 40.0
+  hr_max: 150.0
+  cardiac_snr_db_min: 0.0
+  min_epochs_per_condition: 4
+
+wavelet_iqr_ks: [1.5]               # Alpha values for Wavelet-IQR
+wavelet_level_cap: 9                # Max decomposition level
+
+# --- Experimental Settings ---
+epoch_duration: 10.0
+trigger_regex: "^([a-zA-Z0-9]+)_(\\d+)$"
+conditions: ["Negative", "Neutral", "Positive"]
+ppf_hbo: 6.5
+ppf_hbr: 5.9
+
+# --- ROI Summary Settings ---
+min_channels_per_roi: 1
+min_roi_retention_rate: 0.0
